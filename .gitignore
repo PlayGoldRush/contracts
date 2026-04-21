@@ -1,0 +1,7 @@
+node_modules
+artifacts
+cache
+types
+coverage
+bundle
+ignition/deployments

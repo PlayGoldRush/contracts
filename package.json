@@ -1,0 +1,37 @@
+{
+  "name": "goldrush",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "deploy:local": "hardhat ignition deploy ignition/modules/GoldRushLocal.ts --network localhost && npx tsx scripts/sync-env.ts 31337 && npx tsx scripts/seed-local.ts",
+    "deploy:testnet": "hardhat ignition deploy ./ignition/modules/GoldRushDeploy.ts --network baseSepolia --parameters ./ignition/parameters/testnet.json --verify && npx tsx scripts/sync-env.ts 84532",
+    "deploy:mainnet": "hardhat ignition deploy ./ignition/modules/GoldRushDeploy.ts --network baseMainnet --parameters ./ignition/parameters/mainnet.json --verify && npx tsx scripts/sync-env.ts 8453",
+    "set-pool": "npx tsx scripts/set-pool.ts",
+    "start-game": "npx tsx scripts/start-game.ts",
+    "verify:testnet": "hardhat ignition verify chain-84532",
+    "verify:mainnet": "hardhat ignition verify chain-8453",
+    "sync-env": "npx tsx scripts/sync-env.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "@pythnetwork/entropy-sdk-solidity": "^2.2.1",
+    "@uniswap/v3-core": "^1.0.1",
+    "@uniswap/v3-periphery": "^1.4.4",
+    "dotenv": "^17.4.1",
+    "hardhat": "^3.1.12"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.0.9",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.3",
+    "@types/node": "^22.19.15",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "typescript": "~5.8.0",
+    "viem": "^2.47.4"
+  }
+}
